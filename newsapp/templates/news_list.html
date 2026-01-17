@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>All News (CRUD)</h1>
+<a href="{% url 'news_create' %}" class="button">Create News</a>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Created At</th>
+        <th>Actions</th>
+    </tr>
+    {% for news in news_items %}
+    <tr>
+        <td>{{ news.title }}</td>
+        <td>{{ news.author }}</td>
+        <td>{{ news.created_at }}</td>
+        <td>
+            <a href="{% url 'news_update' news.id %}">Update</a> |
+            <a href="{% url 'news_delete' news.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

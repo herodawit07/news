@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News Website</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; font-weight: bold; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        a.button { padding: 5px 10px; background: #4CAF50; color: white; text-decoration: none; border-radius: 4px; }
+        a.button:hover { background: #45a049; }
+        form input, form textarea { margin-bottom: 8px; display: block; padding: 5px; width: 400px; }
+        button { padding: 6px 12px; background: #2196F3; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #0b7dda; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'news_list' %}">News</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
